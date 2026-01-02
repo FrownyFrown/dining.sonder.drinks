@@ -1,0 +1,13 @@
+# Netlify 배포 설정 파일
+# 이 파일은 Netlify가 프로젝트를 올바르게 배포하도록 도와줍니다.
+
+[build]
+  # 빌드 명령어 없음 (순수 HTML/CSS/JS 프로젝트)
+  publish = "."
+
+# SPA(Single Page Application) 라우팅 설정
+# 모든 경로를 index.html로 리다이렉트하여 페이지 새로고침 시 404 오류 방지
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

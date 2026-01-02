@@ -1,0 +1,1209 @@
+/* 기본 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --wine-red: #1B4332;
+  --wine-dark: #0F2818;
+  --gold: #D4AF37;
+  --cream: #F5F5DC;
+  --warm-white: #FFF8E7;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--warm-white);
+  color: var(--wine-red);
+  line-height: 1.6;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#menu-page .container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 페이지 전환 */
+.page {
+  display: none;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* 홈 페이지와 메뉴 페이지, 큐레이션 홈은 중앙 정렬 */
+#home-page.active,
+#menu-page.active,
+#curation-home-page.active {
+  justify-content: center;
+}
+
+/* 홈/메인 페이지 */
+.home-header {
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto 3rem;
+}
+
+.home-content {
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+.curation-home-content {
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+.curation-home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.drink-icon-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.drink-icon {
+  font-size: 5rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease;
+  animation: float 2s ease-in-out infinite;
+}
+
+.curation-label {
+  font-size: 0.875rem;
+  color: var(--theme-color);
+  font-weight: 500;
+  margin: 0;
+  margin-top: -0.75rem;
+  text-align: center;
+}
+
+.drink-icon:hover {
+  transform: scale(1.1);
+}
+
+.drink-icon:active {
+  transform: scale(0.9);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.home-menu-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-menu-section .section-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--wine-red);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--wine-red);
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--wine-red);
+  text-align: center;
+}
+
+.start-content {
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--wine-red);
+  margin-bottom: 1rem;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--wine-red);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.description {
+  color: var(--wine-red);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.description p {
+  margin-bottom: 0.5rem;
+}
+
+
+/* 버튼 */
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--wine-red);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--wine-dark);
+  transform: scale(1.02);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--wine-red);
+  border: 2px solid var(--wine-red);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--wine-red);
+  color: white;
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* 설문 페이지 */
+.quiz-header {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.progress-info {
+  font-size: 0.875rem;
+  color: var(--wine-red);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 0.75rem;
+  background-color: var(--gray-200);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--wine-red), var(--wine-dark));
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.question-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.question-text {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--wine-red);
+  margin-bottom: 1.5rem;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.option-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--gray-200);
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.option-button:hover {
+  border-color: var(--wine-red);
+  background-color: var(--warm-white);
+  transform: scale(1.02);
+}
+
+.option-button.selected {
+  border-color: var(--wine-red);
+  background-color: var(--warm-white);
+}
+
+.option-indicator {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--gray-300);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-button.selected .option-indicator {
+  border-color: var(--wine-red);
+  background-color: var(--wine-red);
+  color: white;
+}
+
+.option-indicator.checkbox {
+  border-radius: 0.25rem;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.quiz-actions .btn {
+  width: 100%;
+}
+
+/* 로딩 페이지 */
+.loading-content {
+  text-align: center;
+}
+
+.spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid var(--wine-red);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--wine-red);
+}
+
+/* 결과 페이지 */
+.profile-card {
+  background: linear-gradient(135deg, var(--wine-red), var(--wine-dark));
+  color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.profile-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.profile-card h2 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.profile-card h3 {
+  font-size: 1rem;
+}
+
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trait-badge {
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.recommendation-reasons {
+  background-color: var(--warm-white);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.recommendation-reasons h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.recommendation-reasons ul {
+  list-style: none;
+}
+
+.recommendation-reasons li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.recommendation-reasons li::before {
+  content: '•';
+  color: var(--wine-red);
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.recommendation-section,
+.alternatives-section {
+  margin: 0 auto 3rem;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.recommendation-section h2,
+.alternatives-section h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.drink-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+  text-align: left;
+  max-width: 500px;
+  min-height: 250px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.drink-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.drink-card.primary {
+  border: 4px solid var(--wine-red);
+}
+
+.recommendation-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--wine-red);
+  color: white;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.drink-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+}
+
+.drink-image-placeholder {
+  width: 6rem;
+  height: 6rem;
+  background-color: var(--gray-200);
+  border-radius: 0.5rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wine-red);
+  font-size: 0.75rem;
+}
+
+.drink-info {
+  flex: 1;
+}
+
+.drink-info .drink-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+.drink-info .drink-color-indicator {
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.drink-info h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0;
+  flex: 1;
+}
+
+.drink-info > p {
+  color: var(--wine-red);
+  margin-bottom: 1rem;
+}
+
+.drink-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.drink-details span {
+  color: var(--wine-red);
+}
+
+.drink-details strong {
+  color: var(--wine-red);
+  font-weight: 600;
+}
+
+.pairing-section {
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.pairing-label {
+  font-size: 0.875rem;
+  color: var(--wine-red);
+  margin-bottom: 0.5rem;
+}
+
+.pairing-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pairing-badge {
+  padding: 0.5rem 1rem;
+  background-color: var(--warm-white);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  color: var(--wine-red);
+}
+
+.alternatives-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+/* 메뉴 페이지 */
+#menu-page.active {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding-top: 2rem;
+  padding-bottom: 6rem; /* 토글 버튼 공간 확보 */
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.menu-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--wine-red);
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.menu-title .char {
+  display: inline-block;
+  animation: wave 2s ease-in-out infinite;
+}
+
+.menu-title .char:nth-child(1) { animation-delay: 0s; }
+.menu-title .char:nth-child(2) { animation-delay: 0.1s; }
+.menu-title .char:nth-child(3) { animation-delay: 0.2s; }
+.menu-title .char:nth-child(4) { animation-delay: 0.3s; }
+.menu-title .char:nth-child(5) { animation-delay: 0.4s; }
+.menu-title .char:nth-child(6) { animation-delay: 0.5s; }
+.menu-title .char:nth-child(7) { animation-delay: 0.6s; }
+.menu-title .char:nth-child(8) { animation-delay: 0.7s; }
+.menu-title .char:nth-child(9) { animation-delay: 0.8s; }
+.menu-title .char:nth-child(10) { animation-delay: 0.9s; }
+.menu-title .char:nth-child(11) { animation-delay: 1s; }
+.menu-title .char:nth-child(12) { animation-delay: 1.1s; }
+.menu-title .char:nth-child(13) { animation-delay: 1.2s; }
+.menu-title .char:nth-child(14) { animation-delay: 1.3s; }
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(10px) rotate(-5deg);
+  }
+}
+
+.menu-subtitle {
+  font-size: 1.25rem;
+  color: var(--wine-red);
+}
+
+.menu-sections {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-section {
+  margin-bottom: 4rem;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--wine-red);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--wine-red);
+  text-align: center;
+}
+
+.subsection {
+  margin-bottom: 2rem;
+}
+
+.subsection-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--wine-red);
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.drinks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  justify-items: center;
+  width: 100%;
+}
+
+.menu-drink-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  max-width: 500px;
+  min-height: 250px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 auto;
+}
+
+.menu-drink-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.menu-drink-card .drink-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+.menu-drink-card .drink-color-indicator {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.menu-drink-card h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--wine-red);
+  margin: 0;
+  text-align: left;
+}
+
+.menu-drink-card p {
+  color: var(--wine-red);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.menu-drink-card .drink-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--wine-red);
+  margin-bottom: 0.75rem;
+  align-items: flex-start;
+}
+
+.menu-drink-card .drink-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  justify-content: flex-start;
+}
+
+.menu-drink-card .drink-tag {
+  padding: 0.25rem 0.75rem;
+  background-color: var(--warm-white);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: var(--wine-red);
+  font-weight: 500;
+}
+
+/* 큐레이션 버튼 컨테이너 */
+.curation-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  padding: 2rem 1rem;
+}
+
+.curation-button-container.top-icon {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-large span {
+  font-size: 1.5rem;
+}
+
+/* 반응형 디자인 */
+
+/* 태블릿 (768px 이상) */
+@media (min-width: 768px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 0.875rem 1.75rem;
+    font-size: 1.0625rem;
+    width: auto;
+    max-width: none;
+  }
+
+
+  .question-text {
+    font-size: 1.5rem;
+  }
+
+  .option-button {
+    padding: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .drinks-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    justify-items: center;
+  }
+
+  .menu-drink-card {
+    max-width: 100%;
+  }
+
+  .menu-drink-card .drink-meta {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .home-menu-section .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .menu-title {
+    font-size: 3.5rem;
+  }
+
+  .menu-drink-card {
+    padding: 1.25rem;
+  }
+
+  .menu-drink-card h3 {
+    font-size: 1.375rem;
+  }
+
+  .menu-drink-card .drink-color-indicator {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+  }
+
+  .curation-button-container {
+    margin-top: 4rem;
+    margin-bottom: 3rem;
+    padding: 2.5rem 1rem;
+  }
+
+  .btn-large {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  .btn-large span {
+    font-size: 1.75rem;
+  }
+
+  .drink-icon {
+    font-size: 6rem;
+  }
+
+  .click-counter {
+    font-size: 1.25rem;
+  }
+
+  .quiz-actions {
+    flex-direction: row;
+  }
+
+  .quiz-actions .btn {
+    width: auto;
+  }
+
+  .spinner {
+    width: 4rem;
+    height: 4rem;
+    border: 4px solid var(--wine-red);
+    border-top-color: transparent;
+  }
+
+  .loading-text {
+    font-size: 1.25rem;
+  }
+
+  .profile-card {
+    padding: 1.75rem;
+  }
+
+  .recommendation-reasons {
+    padding: 1.75rem;
+  }
+
+  .quiz-actions {
+    flex-direction: row;
+  }
+
+  .quiz-actions .btn {
+    width: auto;
+  }
+
+  .drink-image-placeholder {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .spinner {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .loading-text {
+    font-size: 1.5rem;
+  }
+
+  .profile-card {
+    padding: 2rem;
+  }
+
+  .recommendation-reasons {
+    padding: 2rem;
+  }
+
+  .drink-content {
+    gap: 2rem;
+  }
+
+  .drink-info .drink-color-indicator {
+    width: 3.5rem;
+    height: 3.5rem;
+    min-width: 3.5rem;
+  }
+}
+
+/* 태블릿 가로 및 작은 PC (1024px 이상) */
+@media (min-width: 1024px) {
+  .container {
+    padding: 2rem;
+  }
+
+  .title {
+    font-size: 4rem;
+  }
+
+  .subtitle {
+    font-size: 1.75rem;
+  }
+
+  .description {
+    font-size: 1.125rem;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+  }
+
+  .question-text {
+    font-size: 2rem;
+  }
+
+  .option-button {
+    padding: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .drinks-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    justify-items: center;
+  }
+
+  .menu-drink-card {
+    max-width: 100%;
+  }
+
+  .alternatives-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .drink-content {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .drink-info .drink-color-indicator {
+    width: 4rem;
+    height: 4rem;
+    min-width: 4rem;
+  }
+
+  .drink-details {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .drink-image-placeholder {
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .spinner {
+    width: 4rem;
+    height: 4rem;
+    border: 4px solid var(--wine-red);
+    border-top-color: transparent;
+  }
+
+  .loading-text {
+    font-size: 1.25rem;
+  }
+
+  .profile-card {
+    padding: 1.75rem;
+  }
+
+  .recommendation-reasons {
+    padding: 1.75rem;
+  }
+}
+
+/* 태블릿 가로 및 작은 PC (1024px 이상) */
+@media (min-width: 1024px) {
+  .drink-image-placeholder {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .spinner {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .loading-text {
+    font-size: 1.5rem;
+  }
+
+  .profile-card {
+    padding: 2rem;
+  }
+
+  .recommendation-reasons {
+    padding: 2rem;
+  }
+
+  .drink-content {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .drink-info .drink-color-indicator {
+    width: 4.5rem;
+    height: 4.5rem;
+    min-width: 4.5rem;
+  }
+
+  .home-menu-section .section-title {
+    font-size: 2.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.75rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .menu-title {
+    font-size: 4rem;
+  }
+
+  .menu-drink-card {
+    padding: 1.5rem;
+  }
+
+  .menu-drink-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .menu-drink-card .drink-color-indicator {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+  }
+
+  .curation-button-container {
+    margin-top: 5rem;
+    margin-bottom: 4rem;
+    padding: 3rem 1rem;
+  }
+
+  .btn-large {
+    padding: 1.5rem 3rem;
+    font-size: 1.375rem;
+  }
+
+  .btn-large span {
+    font-size: 2rem;
+  }
+
+  .drink-icon {
+    font-size: 7rem;
+  }
+
+  .click-counter {
+    font-size: 1.375rem;
+  }
+}
+
+/* 큰 PC (1440px 이상) */
+@media (min-width: 1440px) {
+  .menu-drink-card .drink-color-indicator {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  .drinks-grid {
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+  }
+}
+

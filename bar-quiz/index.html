@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sonder Drink Curation - Find your perfect drink through an interactive quiz">
+    <title>Sonder Drink Curation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 홈/메인 페이지 -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <div class="menu-header">
+                <h1 class="menu-title">Sonder Drinks</h1>
+                <p class="menu-subtitle">Sonder에서 제공하는 모든 칵테일</p>
+            </div>
+
+            <!-- 술 아이콘 (제목 아래) -->
+            <div class="curation-button-container top-icon">
+                <div id="drink-icon-container" class="drink-icon-container">
+                    <div id="drink-icon" class="drink-icon">🍸</div>
+                    <p class="curation-label">큐레이션 받기</p>
+                </div>
+            </div>
+
+            <!-- 그룹별 칵테일 섹션 -->
+            <div class="menu-sections">
+                <!-- A그룹: Short -->
+                <div class="menu-section">
+                    <h2 class="section-title">[Short] 짧고 굵은 한 방</h2>
+                    <div id="home-short-drinks" class="drinks-grid"></div>
+                </div>
+
+                <!-- B그룹: Long -->
+                <div class="menu-section">
+                    <h2 class="section-title">[Long] 오래 즐기는 칵테일</h2>
+                    <div class="subsection">
+                        <h3 class="subsection-title">달콤/복숭아 파</h3>
+                        <div id="home-long-peach-drinks" class="drinks-grid"></div>
+                    </div>
+                    <div class="subsection">
+                        <h3 class="subsection-title">청량/탄산 파</h3>
+                        <div id="home-long-sparkling-drinks" class="drinks-grid"></div>
+                    </div>
+                    <div class="subsection">
+                        <h3 class="subsection-title">상큼/과일 파</h3>
+                        <div id="home-long-juice-drinks" class="drinks-grid"></div>
+                    </div>
+                </div>
+
+                <!-- C그룹: 논알콜 -->
+                <div class="menu-section">
+                    <h2 class="section-title">[Non-Alcohol] 분위기 메이커</h2>
+                    <div id="home-non-alcohol-drinks" class="drinks-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메뉴 페이지 -->
+    <div id="menu-page" class="page">
+        <div class="container">
+            <div class="menu-header">
+                <h1 class="menu-title">메뉴</h1>
+                <p class="menu-subtitle">Sonder에서 제공하는 모든 칵테일</p>
+            </div>
+
+            <!-- 그룹별 칵테일 섹션 -->
+            <div class="menu-sections">
+                <!-- A그룹: Short -->
+                <div class="menu-section">
+                    <h2 class="section-title">[Short] 짧고 굵은 한 방</h2>
+                    <div id="short-drinks" class="drinks-grid"></div>
+                </div>
+
+                <!-- B그룹: Long -->
+                <div class="menu-section">
+                    <h2 class="section-title">[Long] 오래 즐기는 칵테일</h2>
+                    <div class="subsection">
+                        <h3 class="subsection-title">달콤/복숭아 파</h3>
+                        <div id="long-peach-drinks" class="drinks-grid"></div>
+                    </div>
+                    <div class="subsection">
+                        <h3 class="subsection-title">청량/탄산 파</h3>
+                        <div id="long-sparkling-drinks" class="drinks-grid"></div>
+                    </div>
+                    <div class="subsection">
+                        <h3 class="subsection-title">상큼/과일 파</h3>
+                        <div id="long-juice-drinks" class="drinks-grid"></div>
+                    </div>
+                </div>
+
+                <!-- C그룹: 논알콜 -->
+                <div class="menu-section">
+                    <h2 class="section-title">[Non-Alcohol] 분위기 메이커</h2>
+                    <div id="non-alcohol-drinks" class="drinks-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 큐레이션 홈 페이지 -->
+    <div id="curation-home-page" class="page">
+        <div class="container">
+            <div class="curation-home-content">
+                <h1 class="title">송데 큐레이션</h1>
+                <p class="subtitle">당신에게 맞는 칵테일 찾기</p>
+                <div class="description">
+                    <p>간단한 설문을 통해 당신의 취향을 파악하고,</p>
+                    <p>완벽한 칵테일을 추천받아보세요.</p>
+                </div>
+                <div class="curation-home-actions">
+                    <button id="start-quiz-btn" class="btn btn-primary">시작하기</button>
+                    <button id="back-to-home-btn" class="btn btn-secondary">홈으로 돌아가기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 설문 페이지 -->
+    <div id="quiz-page" class="page">
+        <div class="container">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="question-number">1</span> / <span id="total-questions">8</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <h2 id="question-text" class="question-text"></h2>
+                <div id="options-container" class="options-container"></div>
+            </div>
+
+            <div class="quiz-actions">
+                <button id="prev-btn" class="btn btn-secondary" disabled>이전</button>
+                <button id="next-btn" class="btn btn-primary" disabled>다음</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 로딩 페이지 -->
+    <div id="loading-page" class="page">
+        <div class="container">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p class="loading-text">당신의 취향을 분석하고 있어요...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 결과 페이지 -->
+    <div id="result-page" class="page">
+        <div class="container">
+            <div class="profile-card">
+                <h3>당신의 프로필</h3>
+                <h2 id="profile-name"></h2>
+                <div id="profile-traits" class="traits"></div>
+            </div>
+
+            <div class="recommendation-reasons">
+                <h3>추천 이유</h3>
+                <ul id="reasons-list"></ul>
+            </div>
+
+            <div class="recommendation-section">
+                <h2>추천 술</h2>
+                <div id="primary-drink" class="drink-card primary"></div>
+            </div>
+
+            <div class="alternatives-section">
+                <h2>다른 추천</h2>
+                <div id="alternatives-container" class="alternatives-container"></div>
+            </div>
+
+            <div class="result-actions">
+                <button id="restart-btn" class="btn btn-primary">다시 시작하기</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
